@@ -155,7 +155,7 @@ def grocery_list():
     ("2", "grocery_list.csv", True),
     ("3", "grocery_list.json", True),
     ("4", "invalid.txt", False)
-])
+], ids=["txt_out", "csv_out", "json_out", "invalid"])
 
 def test_save_grocery_list(grocery_list, tmp_path, choice, filename, expected):
     file = tmp_path / filename
