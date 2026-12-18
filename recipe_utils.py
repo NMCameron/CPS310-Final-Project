@@ -1,6 +1,6 @@
 """Utility functions for the Recipe & Meal Planner."""
 
-import json, random
+import json, random, csv
 
 
 def load_config(filename):
@@ -54,3 +54,49 @@ def random_meal_suggestion(recipes):
         return None
 
     return random.choice(recipes)
+
+def generate_grocery_list(selected_recipes):
+    """Generate a grocery list from selected recipes."""
+
+    grocery_list = []
+
+    for recipe in selected_recipes:
+        for ingredient in recipe["ingredients"]:
+            grocery_list.append(ingredient)
+
+    return grocery_list
+
+def save_grocery_list(grocery_list, choice, filename=None):
+    """Save the grocery list in the selected file format."""
+
+    if choice == "1":
+        filename = filename or "grocery_list.txt"
+
+        with open(filename, "w", encoding="utf-8") as file:
+            for ingredient in grocery_list:
+                file.write(
+                    f"{ingredient['quantity']} "
+                    f"{ingredient['unit']} "
+                    f"{ingredient['name']}\n"
+                )
+
+    elif choice == "2":
+        filename = filename or "grocery_list.csv"
+
+        with open(filename, "w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(
+                file, fieldnames=["name", "quantity", "unit"]
+            )
+            writer.writeheader()
+            writer.writerows(grocery_list)
+
+    elif choice == "3":
+        filename = filename or "grocery_list.json"
+
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(grocery_list, file, indent=4)
+
+    else:
+        return False
+
+    return True

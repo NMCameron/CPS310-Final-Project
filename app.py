@@ -1,6 +1,6 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, favorite_recipe, random_meal_suggestion
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, favorite_recipe, random_meal_suggestion, generate_grocery_list, save_grocery_list
 
 def display_recipe(recipe):
     """Display one recipe in a readable format."""
@@ -73,6 +73,49 @@ def suggest_meal(recipes):
     display_recipe(recipe)
 
 
+
+def export_grocery_list(grocery_list):
+    """Prompt the user to select an export format."""
+
+    print("\nExport Grocery List")
+    print("1.) Text file (.txt)")
+    print("2.) CSV file (.csv)")
+    print("3.) JSON file (.json)")
+
+    choice = input("Choose an option: ").strip()
+
+    if save_grocery_list(grocery_list, choice):
+        print("Grocery list saved successfully.")
+    else:
+        print("Invalid option. Please choose 1-3.")
+
+def choose_grocery_list(recipes):
+    """Prompt the user to select recipes for a grocery list."""
+
+    list_recipes(recipes)
+
+    if not recipes:
+        return
+
+    selections = input("Enter recipe numbers separated by commas: ")
+
+    try:
+        numbers = [int(num) for num in selections.split(",")]
+    except ValueError:
+        print("Invalid selection.")
+        return
+
+    if any(num < 1 or num > len(recipes) for num in numbers):
+        print("Invalid recipe selection.")
+        return
+
+    selected_recipes = [recipes[num - 1] for num in numbers]
+
+    grocery_list = generate_grocery_list(selected_recipes)
+
+    export_grocery_list(grocery_list)
+
+
 def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
@@ -88,7 +131,8 @@ def main():
         print("5. Add recipe to favorites")
         print("6. View favorites")
         print("7. Random meal suggestion")
-        print("8. Exit")
+        print("8. Generate grocery list")
+        print("9. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -109,6 +153,8 @@ def main():
         elif choice == "7":
             suggest_meal(recipes)
         elif choice == "8":
+            choose_grocery_list(recipes)
+        elif choice == "9":
             print("Goodbye!")
             break
         else:
