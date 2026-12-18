@@ -1,8 +1,8 @@
 """Tests for the starter Recipe & Meal Planner."""
 
-import json
+import json,pytest
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, favorite_recipe, random_meal_suggestion
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, favorite_recipe, random_meal_suggestion, save_grocery_list
 
 
 def test_search_by_name_finds_partial_match():
@@ -142,3 +142,44 @@ def test_random_meal_suggestion_empty_recipes():
     recipes = []
     result = random_meal_suggestion(recipes)
     assert result is None
+
+@pytest.fixture
+def grocery_list():
+    return [
+        {"name": "chicken", "quantity": 2, "unit": "lb"}
+    ]
+
+
+@pytest.mark.parametrize("choice, filename, expected", [
+    ("1", "grocery_list.txt", True),
+    ("2", "grocery_list.csv", True),
+    ("3", "grocery_list.json", True),
+    ("4", "invalid.txt", False)
+])
+
+def test_save_grocery_list(grocery_list, tmp_path, choice, filename, expected):
+    file = tmp_path / filename
+
+    assert save_grocery_list(grocery_list, choice, file) == expected
+    assert file.exists() == expected
+
+@pytest.fixture
+def grocery_list():
+    return [
+        {"name": "chicken", "quantity": 2, "unit": "lb"}
+    ]
+
+
+@pytest.mark.parametrize("choice, filename, expected", [
+    ("1", "grocery_list.txt", "2 lb chicken\n"),
+    ("2", "grocery_list.csv", "name,quantity,unit\nchicken,2,lb\n"),
+    ("3", "grocery_list.json", json.dumps([
+        {"name": "chicken", "quantity": 2, "unit": "lb"}
+    ], indent=4))
+], ids=["txt_content", "csv_content", "json_content"])
+def test_export_contents(grocery_list, tmp_path, choice, filename, expected):
+    file = tmp_path / filename
+
+    save_grocery_list(grocery_list, choice, file)
+
+    assert file.read_text() == expected

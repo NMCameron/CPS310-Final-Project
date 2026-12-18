@@ -66,11 +66,11 @@ def generate_grocery_list(selected_recipes):
 
     return grocery_list
 
-def save_grocery_list(grocery_list, choice):
+def save_grocery_list(grocery_list, choice, filename=None):
     """Save the grocery list in the selected file format."""
 
     if choice == "1":
-        filename = "grocery_list.txt"
+        filename = filename or "grocery_list.txt"
 
         with open(filename, "w", encoding="utf-8") as file:
             for ingredient in grocery_list:
@@ -81,7 +81,7 @@ def save_grocery_list(grocery_list, choice):
                 )
 
     elif choice == "2":
-        filename = "grocery_list.csv"
+        filename = filename or "grocery_list.csv"
 
         with open(filename, "w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(
@@ -91,7 +91,7 @@ def save_grocery_list(grocery_list, choice):
             writer.writerows(grocery_list)
 
     elif choice == "3":
-        filename = "grocery_list.json"
+        filename = filename or "grocery_list.json"
 
         with open(filename, "w", encoding="utf-8") as file:
             json.dump(grocery_list, file, indent=4)
