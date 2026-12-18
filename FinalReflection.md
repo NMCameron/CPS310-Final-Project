@@ -34,7 +34,7 @@ Identify one commit from your history that you think is especially good.
 
 What makes it a useful commit?
 **Response:**
-`70afa86` I think represents best practice. While it isnt inherently useful, it outlines an innocuous change that changes the functionality entirely.
+`70afa86` I think represents best practice. While it isn't inherently useful, it outlines an innocuous change that changes the functionality entirely.
 ---
 
 ## 5. Testing Confidence
@@ -54,7 +54,7 @@ Your entire test suite passes, but a user reports that one of your features is b
 How could both things be true?
 
 **Response:**
-That feature either isnt being tested, or being tested with incorrect logic, creating a falsely passing test.
+That feature either isn't being tested, or being tested with incorrect logic, creating a falsely passing test.
 ---
 
 ## 7. Regression
@@ -72,7 +72,7 @@ When testing the "save_grocery_list" functionality, the test was actually genera
 What problem does your Docker setup solve that `requirements.txt` alone does not?
 
 **Response:**
-Docker gives a fresh environment running on the same python version as you. While `requirements.txt` checks dependancies, the version of the dependancies or python may vary.
+Docker gives a fresh environment running on the same python version as you. While `requirements.txt` checks dependencies, the version of the dependencies or python may vary.
 ---
 
 ## 9. Docker Curveball
@@ -90,7 +90,7 @@ First I would check that my requirements.txt is up to date and including each pa
 Explain what happens from the moment you push a commit to GitHub until your GitHub Actions workflow finishes.
 
 **Response:**
-
+When pushed to GitHub, it triggers the configured workflow, and a runner sets up the environment and executes automated tests and checks.
 ---
 
 ## 11. CI Curveball
@@ -100,7 +100,7 @@ What does a green CI result prove about your project?
 What does it **not** prove?
 
 **Response:**
-
+Green results mean all automated checks, like tests, have passed. This doesn't mean that project is bug free.
 ---
 
 ## 12. AI-Assisted Development
@@ -110,7 +110,7 @@ Describe one AI suggestion you accepted or adapted during the project.
 How did you verify that the suggestion was appropriate?
 
 **Response:**
-
+I needed a little help implementing the functions needed to export the grocery list, so I had AI help me plan. After a little tweaking, and reading through the agents changes, I accepted its changes. I also used AI to proofread and structure the `README.md`
 ---
 
 ## 13. AI Judgment
@@ -120,7 +120,7 @@ Describe one AI suggestion that you rejected, changed significantly, or would no
 Why?
 
 **Response:**
-
+I believe I was not specific enough with my prompts as when writing tests for creating the ingredients list, it wanted to rewrite large portions of its functionality, which I 
 ---
 
 ## 14. Security & Privacy
@@ -130,7 +130,7 @@ Identify one security or privacy risk you checked for in your project.
 What did you do to reduce that risk?
 
 **Response:**
-
+I installed and ran Bandit to check for risks in my code, and the biggest risk it found was the assertions for testing, and using random. As random is pseudo-random it alerted me to this, however, I am not using it to encrypt anything, or for anything related to security so I disregarded this.
 ---
 
 ## 15. Professional Handoff
@@ -140,7 +140,7 @@ Imagine another developer clones your repository tomorrow and you are unavailabl
 What parts of your repository would help them understand, run, test, and continue the project?
 
 **Response:**
-
+Honestly the README has the most information about running, testing, and continuing the project.
 ---
 
 ## 16. Final Self-Assessment
@@ -150,3 +150,4 @@ What part of the project are you most proud of?
 If you had one additional week, what would you improve first and why?
 
 **Response:**
+I was the most proud of adding the favorite list, as I really just had the most fun making it. It was simple but elegant changes that got it to where it is. If I had another week, I would probably make the favorites list persistent, and change how the grocery list works to outline which recipe the ingredients are for.
